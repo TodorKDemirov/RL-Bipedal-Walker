@@ -98,7 +98,7 @@
                         <joint name="left_ankle_pitch"
                                type="hinge"
                                axis="0 1 0"
-                               range="-0.6 0.4"/>
+                               range="-0.4 0.4"/>
 
                         <body name="left_foot"
                               pos="0 0 0">
@@ -171,7 +171,7 @@
                         <joint name="right_ankle_pitch"
                                type="hinge"
                                axis="0 1 0"
-                               range="-0.6 0.4"/>
+                               range="-0.4 0.4"/>
 
                         <body name="right_foot"
                               pos="0 0 0">

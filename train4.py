@@ -17,18 +17,21 @@ def make_env():
 
 env = DummyVecEnv([make_env])
 
-env = VecNormalize.load("walk_stage_3f_vecnormalize.pkl", env)
+env = VecNormalize.load("walk_stage_3new_vecnormalize.pkl", env)
 
 env.training = True
 env.norm_reward = True
 
-model = PPO.load("walk_stage_3f", env=env)
-
-model.ent_coef = 0.002
+model = PPO.load(
+    "walk_stage_3new",
+    env=env,
+    learning_rate=7e-5,
+    ent_coef=0.0005,
+)
 
 model.learn(total_timesteps=2_000_000)
 
-model.save("walk_stage_4e")
-env.save("walk_stage_4e_vecnormalize.pkl")
+model.save("walk_stage_4c_new")
+env.save("walk_stage_4c_new_vecnormalize.pkl")
 
 env.close()

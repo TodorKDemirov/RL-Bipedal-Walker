@@ -18,11 +18,11 @@ def make_env():
 
 env = DummyVecEnv([make_env])
 
-env = VecNormalize.load("walk_stage_5e_vecnormalize.pkl", env)
+env = VecNormalize.load("walk_stage_7c_new_vecnormalize.pkl", env)
 env.training = False
 env.norm_reward = False
 
-model = PPO.load("walk_stage_5e", env=env)
+model = PPO.load("walk_stage_7c_new", env=env)
 
 obs = env.reset()
 
